@@ -8,7 +8,7 @@ No fim do passo a passo o aluno tem uma API em TypeScript com Express e SQLite, 
 |---|---|
 | **Stack** | TypeScript, Node, Express, SQLite, REST Client, GitHub Codespaces |
 | **Rotas** | `GET /`, `GET /users`, `POST /users`, `PUT /users/:id`, `DELETE /users/:id` |
-| **Continuação** | [Autenticação e CRUD em aplicações web](https://github.com/GabrielRicardo1/Introducao-Pratica-a-Autenticacao-e-CRUD-em-Aplicacoes-Web) |
+| **Continuação** | [Autenticação e CRUD em aplicações web](https://github.com/GabrielRicardo1/tutorial-autenticacao-crud) |
 
 Para rodar a versão final deste repositório: `npm install` e `npm run dev` (porta 3333).
 
