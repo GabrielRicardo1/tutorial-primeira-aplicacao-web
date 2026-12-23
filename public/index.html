@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title data-i18n="page.title">Cadastro de usuários</title>
+  <meta name="description" content="Cadastro, edição e exclusão de usuários com Node, Express e SQLite." data-i18n-content="page.description">
+  <link rel="stylesheet" href="i18n.css">
+  <script src="i18n/pt-BR.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n.js"></script>
   <style>
     body {
       font-family: 'Courier New', monospace;
@@ -105,19 +110,27 @@
 </head>
 
 <body>
+  <header class="lang-bar">
+    <div class="lang-toggle" data-lang-toggle role="group" aria-label="Idioma" data-i18n-aria-label="lang.group">
+      <button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="Português (Brasil)" aria-pressed="true">PT-BR</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
   <form>
-    <input type="text" name="name" placeholder="Nome">
-    <input type="email" name="email" placeholder="Email">
-    <button type="submit">Cadastrar</button>
+    <input type="text" name="name" placeholder="Nome" data-i18n-placeholder="form.name">
+    <input type="email" name="email" placeholder="Email" data-i18n-placeholder="form.email">
+    <button type="submit" data-i18n="form.submit">Cadastrar</button>
   </form>
 
   <table>
     <thead>
       <tr>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Ações</th>
+        <th data-i18n="table.id">Id</th>
+        <th data-i18n="table.name">Name</th>
+        <th data-i18n="table.email">Email</th>
+        <th data-i18n="table.actions">Ações</th>
       </tr>
     </thead>
     <tbody>
@@ -161,8 +174,8 @@
           <td>${user.name}</td>
           <td>${user.email}</td>
           <td>
-            <button class="excluir">Excluir</button>
-            <button class="editar">Editar</button>
+            <button class="excluir" data-i18n="table.delete">${I18n.t('table.delete')}</button>
+            <button class="editar" data-i18n="table.edit">${I18n.t('table.edit')}</button>
           </td>
         `
 
@@ -175,8 +188,8 @@
         })
 
         btEditar.addEventListener('click', async () => {
-          const name = prompt('Novo nome:', user.name)
-          const email = prompt('Novo email:', user.email)
+          const name = prompt(I18n.t('prompt.name'), user.name)
+          const email = prompt(I18n.t('prompt.email'), user.email)
 
           await fetch(`/users/${user.id}`, {
             method: 'PUT',

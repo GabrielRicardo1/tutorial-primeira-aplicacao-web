@@ -1,0 +1,59 @@
+/* Seletor de idioma (PT-BR | EN), nas mesmas cores das páginas */
+html.i18n-pending body {
+  visibility: hidden;
+}
+
+.lang-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid #ff4d4d;
+  border-radius: 6px;
+  color: #ff4d4d;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.lang-toggle button {
+  width: auto;
+  margin: 0;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #ff4d4d;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.3s ease;
+}
+
+.lang-toggle button:hover {
+  background-color: #262626;
+}
+
+.lang-toggle button[aria-pressed="true"],
+.lang-toggle button[aria-pressed="true"]:hover {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.lang-toggle button:focus-visible {
+  outline: 2px solid #ff4d4d;
+  outline-offset: 2px;
+}
+
+.lang-toggle span {
+  padding: 0 2px;
+  opacity: 0.7;
+}

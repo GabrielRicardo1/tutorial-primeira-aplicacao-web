@@ -12,6 +12,8 @@ No fim do passo a passo o aluno tem uma API em TypeScript com Express e SQLite, 
 
 Para rodar a versão final deste repositório: `npm install` e `npm run dev` (porta 3333).
 
+A página tem um seletor PT-BR | EN no topo (português é o padrão); a escolha fica salva no navegador e `npm run i18n:check` confere os dicionários em `public/i18n/`.
+
 ---
 
 (Em alguns momentos, posso parecer repetitivo ou mencionar coisas que você já sabe, mas isso é porque o tutorial foi feito para ser acessível a todos, mesmo para os novatos mais leigos.) AVISO: O Codespace pode ser um pouco lento às vezes, então não se preocupe se algo não funcionar de imediato. Tenha paciência, pois geralmente melhora em alguns minutos.
